@@ -1,0 +1,1369 @@
+
+You said:
+ What are Interfaces in TypeScript?
+ChatGPT said:
+In TypeScript, an interface is a way to define the shape of an object, specifying the properties and their types, 
+and optionally methods. Interfaces help enforce type safety and ensure that objects, classes, or functions follow 
+a specific structure.
+
+Key Points:
+
+Defining Object Structure
+interface User {
+  id: number;
+  name: string;
+  email?: string; // optional property
+}
+
+const user1: User = {
+  id: 1,
+  name: "Sangharsha",
+};
+
+***************************************************************************
+Optional and Readonly Properties
+interface User {
+  readonly id: number;  // cannot be changed after initialization
+  name: string;
+  email?: string;       // optional
+}
+***************************************************************************
+
+Methods in Interfaces
+interface User {
+  id: number;
+  name: string;
+  greet(): string;
+}
+
+const user: User = {
+  id: 1,
+  name: "Sangharsha",
+  greet: () => "Hello!"
+};
+***************************************************************************
+
+Extending Interfaces
+interface Person {
+  name: string;
+}
+
+interface Employee extends Person {
+  employeeId: number;
+}
+
+const emp: Employee = { name: "Sangharsha", employeeId: 101 };
+***************************************************************************
+
+Implementing Interfaces in Classes
+interface User {
+  id: number;
+  name: string;
+  greet(): string;
+}
+
+class Employee implements User {
+  constructor(public id: number, public name: string) {}
+  greet() {
+    return `Hello, ${this.name}`;
+  }
+}
+***************************************************************************
+
+When to Use Interfaces
+When you want to define object structure.
+When you want reusable contracts for classes.
+When you want to extend or combine multiple structures.
+
+Difference from Type Alias:
+
+interface can be merged/extended; type cannot merge.
+type can represent unions or primitives, interface cannot.
+
+**********************************************************************************************************************************
+1. What is TypeScript?
+Answer:
+TypeScript is a typed superset of JavaScript that compiles to plain JavaScript. It adds static typing,
+ interfaces, enums, and type inference, helping catch errors at compile time.
+
+Example:
+
+let username: string = "Sangharsha";
+let age: number = 28;
+// age = "28"; // ❌ Error
+***************************************************************************
+
+2. What are Interfaces in TypeScript?
+Answer:
+Interfaces define the structure of objects or classes. They ensure type safety and can be extended.
+
+Example:
+
+interface User {
+  id: number;
+  name: string;
+  email?: string;
+}
+
+const user: User = { id: 1, name: "Sangharsha" };
+
+***************************************************************************
+
+3. What is the difference between Type and Interface?
+Feature	            Type	          Interface
+Extendable	    ❌ Cannot merge	✅ Can extend and merge
+Supports unions	✅ Yes	          ❌ No
+Object structure	✅	✅
+Example	type User = { id: number } | null;	interface User { id: number }
+
+***************************************************************************
+
+4. What are Generics in TypeScript?
+Answer:
+Generics allow writing reusable functions, classes, or interfaces that work with any type while keeping type safety.
+
+Example:
+
+function identity<T>(arg: T): T {
+  return arg;
+}
+const result = identity<string>("Hello"); // string
+console.log(result); //Hello
+
+***************************************************************************
+
+5. What are Enums in TypeScript?
+Answer:
+Enums define named constants, improving readability over raw values.
+
+Example:
+enum Status {
+  Pending,
+  Active,
+  Completed
+}
+let taskStatus: Status = Status.Active;
+
+***************************************************************************
+
+6. What are Union and Intersection Types?
+Answer:
+
+Union (|): value can be one of multiple types
+
+Intersection (&): value must satisfy all types combined
+
+Example:
+
+type ID = string | number;
+let userId: ID = 123;
+
+type Person = { name: string };
+type Employee = { employeeId: number };
+type Emp = Person & Employee; // { name: string; employeeId: number }
+
+***************************************************************************
+
+7. What is Type Inference?
+Answer:
+TypeScript can automatically infer the type when it’s not explicitly specified.
+
+Example:
+
+let name = "Sangharsha"; // inferred as string
+// name = 123; // ❌ Error
+
+***************************************************************************
+
+8. What is unknown vs any in TypeScript?
+Answer:
+
+any : disables type checking.
+unknown : is safer; you must assert the type before using it.
+
+Example:
+
+let data: unknown = "Hello";
+if (typeof data === "string") {
+  console.log(data.toUpperCase());
+}
+
+***************************************************************************
+
+9. What is a Type Assertion?
+Answer:
+Type assertion tells TypeScript to treat a variable as a specific type.
+
+Example:
+
+let someValue: unknown = "Hello";
+let strLength: number = (someValue as string).length;
+
+***************************************************************************
+
+10. How do you define Optional and Readonly Properties?
+Answer:
+
+interface User {
+  readonly id: number; // cannot change
+  name: string;
+  email?: string;      // optional
+}
+
+const user: User = { id: 1, name: "Sangharsha" };
+// user.id = 2; // ❌ Error
+11. What are Utility Types?
+Answer:
+TypeScript provides built-in types like Partial, Required, Pick, Omit to manipulate types.
+
+Example:
+
+interface User {
+  id: number;
+  name: string;
+  email: string;
+}
+
+const updateUser: Partial<User> = { name: "New Name" }; // optional fields allowed
+12. How do you handle Functions in TypeScript?
+Answer:
+You can type parameters, return values, and optional/default params.
+
+Example:
+
+function add(a: number, b: number): number {
+  return a + b;
+}
+
+const multiply = (x: number, y: number = 1): number => x * y;
+13. How do you define Classes with TypeScript?
+Answer:
+Supports access modifiers, interfaces, and inheritance.
+
+Example:
+
+interface IUser {
+  name: string;
+  greet(): void;
+}
+
+class Employee implements IUser {
+  constructor(public name: string) {}
+  greet() { console.log(`Hello ${this.name}`); }
+}
+14. What is never type?
+Answer:
+Represents values that never occur, often in functions that throw errors or infinite loops.
+
+Example:
+
+function error(message: string): never {
+  throw new Error(message);
+}
+15. How to Integrate TypeScript with React?
+Answer:
+
+Use .tsx files for components.
+
+Type props and state with interfaces or types.
+
+Example:
+
+interface ButtonProps {
+  label: string;
+  onClick: () => void;
+}
+
+const Button: React.FC<ButtonProps> = ({ label, onClick }) => (
+  <button onClick={onClick}>{label}</button>
+);
+
+
+******************************************************************************************************************************
+Senior Frontend Engineer TypeScript Interview Questions & Answers
+1. What is TypeScript?
+Answer:
+TypeScript is a typed superset of JavaScript developed by Microsoft. It adds static typing, classes, interfaces, enums, generics, and type inference to JavaScript. TypeScript code is compiled (transpiled) to plain JavaScript, which ensures it runs in any browser, Node.js, or JavaScript runtime.
+
+Why use it:
+
+Detect errors at compile time instead of runtime.
+
+Improve code maintainability and readability.
+
+Supports modern JavaScript features while being compatible with older environments.
+
+Example:
+
+let username: string = "Sangharsha";
+let age: number = 28;
+// age = "28"; // ❌ Error at compile time
+2. What are Interfaces in TypeScript?
+Answer:
+An interface is a contract that defines the shape of objects, classes, or functions. It specifies properties and methods without implementation. Interfaces ensure type safety and can be extended or implemented by classes.
+
+Key points:
+
+Optional properties: property?: type
+
+Readonly properties: readonly property
+
+Can define methods
+
+Example:
+
+interface User {
+  id: number;
+  name: string;
+  email?: string; // optional
+  greet(): string;
+}
+
+const user: User = {
+  id: 1,
+  name: "Sangharsha",
+  greet: () => "Hello!"
+};
+Extending Interfaces:
+
+interface Person {
+  name: string;
+}
+interface Employee extends Person {
+  employeeId: number;
+}
+const emp: Employee = { name: "Sangharsha", employeeId: 101 };
+Class implementing interface:
+
+class Employee implements User {
+  constructor(public id: number, public name: string) {}
+  greet() { return `Hello ${this.name}`; }
+}
+3. What is the difference between Type and Interface?
+Feature	Type	Interface
+Extendable / Merging	❌ Cannot merge	✅ Can extend and merge
+Unions / Primitives	✅ Can define unions	❌ Cannot define unions
+Object shapes	✅	✅
+Example	`type ID = string	number;`
+Use Interface when: defining object/class structure and for extendable contracts.
+Use Type alias when: combining types, unions, primitives, or function types.
+
+4. What are Generics in TypeScript?
+Answer:
+Generics provide a way to create reusable components, functions, or classes that work with multiple types while maintaining type safety. They allow you to pass a type as a parameter.
+
+Example:
+
+function identity<T>(arg: T): T {
+  return arg;
+}
+const str = identity<string>("Hello");
+const num = identity<number>(123);
+Generic with interface:
+
+interface ApiResponse<T> {
+  data: T;
+  status: number;
+}
+
+const response: ApiResponse<User> = { data: { id: 1, name: "Sangharsha" }, status: 200 };
+5. What are Enums in TypeScript?
+Answer:
+Enums define named constants. They make code more readable compared to raw numbers or strings.
+
+Example:
+
+enum Status {
+  Pending,
+  Active,
+  Completed
+}
+let taskStatus: Status = Status.Active;
+String Enum:
+
+enum Role {
+  Admin = "ADMIN",
+  User = "USER"
+}
+6. What are Union and Intersection Types?
+Union (|): a value can be one of several types
+
+Intersection (&): a value must satisfy all combined types
+
+Example:
+
+type ID = string | number;
+let userId: ID = 123;
+userId = "abc"; // ✅
+
+type Person = { name: string };
+type Employee = { employeeId: number };
+type Emp = Person & Employee; // { name: string; employeeId: number }
+7. What is Type Inference?
+Answer:
+TypeScript can automatically infer the type of a variable if it’s not explicitly declared. This reduces boilerplate while still providing type safety.
+
+Example:
+
+let name = "Sangharsha"; // inferred as string
+// name = 123; // ❌ Error
+8. What is unknown vs any in TypeScript?
+any: Disables type checking; can assign anything. Dangerous for large codebases.
+
+unknown: Safer; must assert type before using.
+
+Example:
+
+let data: unknown = "Hello";
+// console.log(data.toUpperCase()); // ❌ Error
+if (typeof data === "string") {
+  console.log(data.toUpperCase()); // ✅
+}
+
+let anything: any = "Hello";
+console.log(anything.toUpperCase()); // ✅ Allowed but unsafe
+9. What is Type Assertion?
+Answer:
+Type assertion allows you to tell TypeScript the type of a variable when you know more than the compiler.
+
+Example:
+
+let someValue: unknown = "Hello";
+let strLength: number = (someValue as string).length;
+10. Optional and Readonly Properties
+Answer:
+
+Optional (?): Property may or may not exist
+
+Readonly: Property cannot be modified after initialization
+
+Example:
+
+interface User {
+  readonly id: number;
+  name: string;
+  email?: string;
+}
+const user: User = { id: 1, name: "Sangharsha" };
+// user.id = 2; // ❌ Error
+11. What are Utility Types?
+Answer:
+TypeScript provides built-in utility types to transform or manipulate existing types. Common ones include:
+
+Partial<Type> → Makes all properties optional
+
+Required<Type> → Makes all properties required
+
+Pick<Type, Keys> → Select subset of properties
+
+Omit<Type, Keys> → Exclude properties
+
+Example:
+
+interface User {
+  id: number;
+  name: string;
+  email: string;
+}
+const updateUser: Partial<User> = { name: "New Name" }; // only partial update
+12. How do you type functions in TypeScript?
+Answer:
+You can define parameter types, return types, optional parameters, and default values.
+
+Example:
+
+function add(a: number, b: number): number {
+  return a + b;
+}
+
+const multiply = (x: number, y: number = 1): number => x * y;
+13. How do you define Classes with TypeScript?
+Answer:
+TypeScript classes support interfaces, inheritance, access modifiers, and generics.
+
+Example:
+
+interface IUser {
+  name: string;
+  greet(): void;
+}
+
+class Employee implements IUser {
+  constructor(public name: string) {}
+  greet() {
+    console.log(`Hello ${this.name}`);
+  }
+}
+14. What is never type?
+Answer:
+never represents values that never occur, often used for functions that throw errors or infinite loops.
+
+Example:
+
+function error(message: string): never {
+  throw new Error(message);
+}
+15. How do you integrate TypeScript with React?
+Answer:
+
+Use .tsx for components
+
+Type props, state, refs, and events using interfaces or types
+
+Example:
+
+interface ButtonProps {
+  label: string;
+  onClick: () => void;
+}
+
+const Button: React.FC<ButtonProps> = ({ label, onClick }) => (
+  <button onClick={onClick}>{label}</button>
+);
+16. How do you handle API responses with TypeScript?
+Define a typed interface for response data
+
+Use Generics for reusable API hooks
+
+Example:
+
+interface ApiResponse<T> {
+  data: T;
+  status: number;
+}
+
+async function fetchData<T>(url: string): Promise<ApiResponse<T>> {
+  const res = await fetch(url);
+  const data = await res.json();
+  return { data, status: res.status };
+}
+
+const users = await fetchData<User[]>("/users");
+17. How do you handle optional chaining and nullish values?
+Answer:
+
+Use ?. for optional properties
+
+Use ?? for default values
+
+Example:
+
+interface User {
+  name: string;
+  address?: { city: string };
+}
+const user: User = { name: "Sangharsha" };
+console.log(user.address?.city ?? "Unknown City"); // "Unknown City"
+18. Difference between interface merging and type alias?
+Interface merging: You can define multiple interfaces with same name → TypeScript merges them.
+
+Type alias: Cannot merge; defining same name twice causes error.
+
+Example:
+
+interface User { id: number; }
+interface User { name: string; } // ✅ Merged
+type ID = string;
+// type ID = number; // ❌ Error
+19. How do you ensure type safety in large apps?
+Use strict mode ("strict": true)
+
+Prefer interfaces for objects
+
+Avoid any; use unknown instead
+
+Use utility types, generics, enums
+
+Linting and TSConfig checks
+
+20. How do you manage third-party libraries without types?
+Install @types/library-name
+
+Use module declaration if not available:
+
+declare module "some-library";
+This guide covers all core TypeScript concepts, practical examples, and senior-level patterns. A manager or technical interviewer may also ask why you chose certain types, generics, or patterns in your projects — so always tie your answers to real-world experience.
+
+I can also make a “one-page interview cheat sheet” where all 20 questions + code examples fit in a single page for quick revision before your call — it’s perfect for 30–40 min prep.
+
+Do you want me to do that?
+
+You said:
+. What are modules in TypeScript?
+ChatGPT said:
+In TypeScript, a module is a file that contains code (variables, functions, classes, interfaces, etc.) which is explicitly exported and can be imported into other files. Modules help organize code, avoid naming conflicts, and support reusability.
+
+Key Points
+Each file is considered a module if it has at least one export or import.
+
+Modules use ES6-style imports/exports (or CommonJS in Node.js).
+
+They encapsulate functionality, so only what is exported can be accessed externally.
+
+Example
+mathUtils.ts (Module)
+
+export function add(a: number, b: number): number {
+  return a + b;
+}
+
+export const PI = 3.14159;
+
+export interface Circle {
+  radius: number;
+}
+app.ts (Importing Module)
+
+import { add, PI, Circle } from "./mathUtils";
+
+const circle: Circle = { radius: 5 };
+console.log("Area:", PI * add(circle.radius, circle.radius)); // Using add for demonstration
+Default Export Example
+// greet.ts
+export default function greet(name: string) {
+  return `Hello, ${name}`;
+}
+
+// app.ts
+import greet from "./greet";
+console.log(greet("Sangharsha"));
+Benefits
+Encapsulation: Keeps code private unless explicitly exported.
+
+Reusability: Shared functions/classes can be imported in multiple files.
+
+Avoids conflicts: Variables/functions in one module don’t pollute the global scope.
+
+In short, modules in TypeScript are the building blocks of modern applications, enabling structured, maintainable, and scalable codebases.
+
+If you want, I can also cover Namespaces vs Modules in TypeScript and when to use each — it’s a common interview question. Do you want me to include that?
+
+You said:
+Q27. What are Mixins?
+ChatGPT said:
+Mixins in TypeScript are a way to reuse functionality across multiple classes without using traditional inheritance. They let you compose classes from reusable pieces of behavior. Mixins are especially useful in TypeScript where multiple inheritance is not allowed, but you want to share methods across classes.
+
+Key Points
+Avoids duplication: Share methods across multiple classes.
+
+Composable behavior: You can combine multiple mixins in a single class.
+
+Type safety: TypeScript supports strong typing with mixins.
+
+Basic Example
+// Mixin function
+function Logger<T extends new (...args: any[]) => {}>(Base: T) {
+  return class extends Base {
+    log() {
+      console.log("Logging from mixin");
+    }
+  };
+}
+
+// Base class
+class Person {
+  constructor(public name: string) {}
+}
+
+// Applying the mixin
+const PersonWithLogger = Logger(Person);
+
+const person = new PersonWithLogger("Sangharsha");
+person.log(); // Logging from mixin
+console.log(person.name); // Sangharsha
+Multiple Mixins Example
+function CanEat<T extends new (...args: any[]) => {}>(Base: T) {
+  return class extends Base {
+    eat() {
+      console.log("Eating...");
+    }
+  };
+}
+
+function CanWalk<T extends new (...args: any[]) => {}>(Base: T) {
+  return class extends Base {
+    walk() {
+      console.log("Walking...");
+    }
+  };
+}
+
+class Animal {
+  constructor(public species: string) {}
+}
+
+// Composing multiple mixins
+const PersonWithSkills = CanEat(CanWalk(Animal));
+
+const person = new PersonWithSkills("Human");
+person.eat();  // Eating...
+person.walk(); // Walking...
+console.log(person.species); // Human
+Benefits
+Reusable across multiple classes.
+
+Avoids deep inheritance chains.
+
+Compatible with TypeScript’s static typing.
+
+Mixins are commonly used for adding logging, event handling, or utility methods to multiple classes without duplicating code.
+
+********************************************************************************************************************
+Senior TypeScript Interview Questions & Answers (Q1–Q25)
+
+Q1. What are the Differences between TypeScript and JavaScript?
+Feature	JavaScript	TypeScript
+Typing	Dynamic / weakly typed	Optional static typing
+Compilation	Interpreted at runtime	Compiled to JavaScript
+Error Checking	Runtime errors	Compile-time errors
+OOP Support	Limited (via ES6)	Full OOP support (interfaces, classes, access modifiers)
+ES6 Features	Supported by modern engines	Supports ES6/ESNext + additional features
+Tooling	Limited	Excellent IDE support (VS Code), autocomplete, type inference
+Example:
+
+// JavaScript
+let name = "Sangharsha";
+name = 123; // ❌ Possible at runtime, may cause errors
+
+// TypeScript
+let name: string = "Sangharsha";
+name = 123; // ❌ Compile-time error
+Q2. What is TypeScript?
+TypeScript is a typed superset of JavaScript that compiles to plain JavaScript. It allows developers to catch errors early, implement OOP concepts, and write large-scale applications efficiently.
+
+Q3. Why do we need TypeScript?
+Detect errors at compile-time rather than runtime.
+
+Better maintainability for large codebases.
+
+Enhanced tooling: autocompletion, refactoring, IntelliSense.
+
+Supports OOP concepts like classes, interfaces, generics.
+
+Compatible with existing JavaScript libraries.
+
+Q4. Mention some of the features of TypeScript
+Static Typing
+
+Type Inference
+
+Interfaces and Classes
+
+Generics
+
+Enums
+
+Modules and Namespaces
+
+Decorators
+
+Optional and Default Parameters
+
+Union and Intersection Types
+
+Q5. What are the Benefits of using TypeScript?
+Early detection of errors (compile-time checking)
+
+Strong tooling support (VS Code, WebStorm)
+
+Supports modular and scalable architecture
+
+Supports ESNext features
+
+Reduces runtime bugs
+
+Enables team collaboration via defined contracts (interfaces/types)
+
+Q6. What are the Disadvantages of TypeScript?
+Requires a compilation step to JS
+
+Learning curve for developers new to static typing
+
+Initial setup/configuration is more complex
+
+Extra boilerplate code for simple JS applications
+
+Q7. What are the Components of TypeScript?
+TypeScript Compiler (tsc) – Compiles .ts files to .js.
+
+Type Definitions (.d.ts) – Provides type information for libraries.
+
+Configuration (tsconfig.json) – Configures compilation options.
+
+Type System – Supports static typing, generics, interfaces, enums.
+
+Modules and Namespaces – Organize code.
+
+Q10. How do you compile TypeScript files?
+Using tsc command (TypeScript Compiler)
+
+tsc filename.ts
+Output: filename.js
+
+To watch for changes:
+
+tsc filename.ts --watch
+Q11. Can we combine multiple .ts files into a single .js file?
+Yes, using the --outFile option for tsc:
+
+tsc --outFile bundle.js file1.ts file2.ts
+Note: Works only for internal modules / namespaces. For external modules (ES6 import/export), use bundlers like Webpack/Rollup.
+
+Q12. What are the different types of TypeScript?
+Primitive types: string, number, boolean, null, undefined
+
+Any type: any – disables type checking
+
+Unknown type: unknown – safer than any
+
+Tuple type: Fixed length arrays with specific types
+
+Enum type: Named constants
+
+Union & Intersection types: Combine types
+
+Void & Never types: For functions returning nothing or never
+
+Q13. List out the built-in data types in TypeScript.
+number
+
+string
+
+boolean
+
+array
+
+tuple
+
+enum
+
+any
+
+unknown
+
+void
+
+null / undefined
+
+never
+
+object
+
+Q14. What are Variables in TypeScript and how to create them?
+Variables store data. Declared using let, const, or var with optional type annotations.
+
+Example:
+
+let username: string = "Sangharsha";
+const PI: number = 3.14;
+var isActive: boolean = true;
+Q15. What are the different ways of declaring a Variable?
+var – Function-scoped, hoisted
+
+let – Block-scoped, mutable
+
+const – Block-scoped, immutable
+
+Example:
+
+let name: string = "Sangharsha";
+const age: number = 28;
+var city: string = "Pune";
+Q16. Is it possible to compile .ts automatically with real-time changes?
+Yes, using the watch mode:
+
+tsc filename.ts --watch
+The compiler automatically recompiles files whenever you make changes.
+
+Q17. What are the object-oriented terms supported by TypeScript?
+TypeScript supports full OOP concepts:
+
+Class – Blueprint for objects
+
+Interface – Contract for object shape
+
+Inheritance – Extend classes
+
+Encapsulation – public, private, protected
+
+Polymorphism – Method overriding, overloading
+
+Abstract Classes – Cannot instantiate directly
+
+Q18. What are Interfaces in TypeScript?
+Answer: Defines the structure of objects, classes, or functions.
+
+Example:
+
+interface User {
+  id: number;
+  name: string;
+  greet(): string;
+}
+
+const user: User = {
+  id: 1,
+  name: "Sangharsha",
+  greet: () => "Hello"
+};
+Q19. What are Classes in TypeScript? List out some of the features.
+Classes are blueprints for objects
+
+Features:
+
+Constructor
+
+Properties & Methods
+
+Access Modifiers (public, private, protected)
+
+Inheritance (extends)
+
+Implement Interfaces (implements)
+
+Example:
+
+class Employee {
+  constructor(public id: number, public name: string) {}
+  greet() {
+    console.log(`Hello ${this.name}`);
+  }
+}
+Q20. What are the access modifiers supported by TypeScript?
+public – Accessible anywhere
+
+private – Accessible only within class
+
+protected – Accessible within class and subclasses
+
+Example:
+
+class Employee {
+  public name: string;
+  private salary: number;
+  protected department: string;
+}
+Q21. How is TypeScript an optionally statically typed language?
+You can define types (static typing) or let TS infer types automatically (optional).
+
+Code can be fully typed or partially typed, providing flexibility.
+
+Example:
+
+let name: string = "Sangharsha"; // explicit type
+let age = 28;                     // inferred type
+Q22. What are modules in TypeScript?
+Modules are files with exported/imported code
+
+Help organize code and avoid conflicts
+
+Example:
+
+// mathUtils.ts
+export function add(a: number, b: number) { return a + b; }
+
+// app.ts
+import { add } from "./mathUtils";
+console.log(add(5, 10));
+Q23. What is the difference between the internal module and the external module?
+Feature	Internal Module	External Module
+Declaration	namespace keyword	export/import
+Scope	Encapsulates code within file	Can import/export across files
+Use case	Legacy TS code	Modern ES6+ modular apps
+Compilation	Can compile multiple internal modules into one JS file	Typically one module per file, use bundlers
+Q24. What is namespace in TypeScript and how to declare it?
+Namespace is a container for related code (functions, classes, variables).
+
+Helps avoid global scope pollution.
+
+Example:
+
+namespace Utility {
+  export function log(message: string) {
+    console.log(message);
+  }
+}
+
+Utility.log("Hello"); // Accessible because exported
+Q25. Does TypeScript support function overloading?
+Yes, TypeScript supports function overloading by defining multiple signatures for a function.
+
+Example:
+
+function add(a: number, b: number): number;
+function add(a: string, b: string): string;
+function add(a: any, b: any): any {
+  return a + b;
+}
+
+console.log(add(5, 10)); // 15
+console.log(add("Hello ", "World")); // "Hello World"
+
+Q26. Explain Decorators in TypeScript
+
+
+Decorators are annotations or metadata attached to classes, methods, properties, or parameters.
+
+
+Used for logging, validation, dependency injection, etc.
+
+
+Must enable experimentalDecorators in tsconfig.json.
+
+
+Example:
+function Logger(constructor: Function) {
+  console.log("Class created:", constructor.name);
+}
+
+@Logger
+class Employee {
+  constructor(public name: string) {}
+}
+// Output: Class created: Employee
+
+
+Q27. What are Mixins?
+
+
+Mixins allow reusing functionality across multiple classes without inheritance.
+
+
+Useful for adding behaviors to classes.
+
+
+Example:
+function CanEat<T extends new (...args: any[]) => {}>(Base: T) {
+  return class extends Base {
+    eat() { console.log("Eating..."); }
+  };
+}
+
+class Person { constructor(public name: string) {} }
+const PersonWithEat = CanEat(Person);
+const p = new PersonWithEat("Sangharsha");
+p.eat(); // Eating...
+
+
+Q28. How does TypeScript support optional parameters in functions?
+
+
+Use ? after the parameter name.
+
+
+Example:
+function greet(name: string, greeting?: string) {
+  console.log(`${greeting ?? "Hello"}, ${name}`);
+}
+
+greet("Sangharsha"); // Hello, Sangharsha
+greet("Sangharsha", "Hi"); // Hi, Sangharsha
+
+
+Q29. What is Scope variable?
+
+
+Scope defines the visibility and lifetime of a variable.
+
+
+Types in TypeScript:
+
+
+Block scope: let, const
+
+
+Function scope: var
+
+
+
+
+Example:
+if (true) {
+  let blockVar = "block"; // only accessible inside this block
+}
+// console.log(blockVar); // ❌ Error
+
+
+Q30. How can you debug a TypeScript file?
+
+
+Compile TypeScript with source maps:
+
+
+"sourceMap": true
+
+
+
+Use VS Code Debugger or browser DevTools.
+
+
+Run compiled JS with breakpoints.
+
+
+
+Q31. What is TypeScript Definition Manager (TSD)?
+
+
+TSD / @types provides type definitions for existing JS libraries.
+
+
+Helps TypeScript understand third-party libraries without native TS support.
+
+
+Example:
+npm install @types/lodash
+
+
+Q32. What are the steps to include Type Definition File?
+
+
+Install via npm:
+
+
+npm install @types/package-name
+
+
+
+Or create a .d.ts file:
+
+
+declare module "my-lib";
+
+
+
+Import and use in TS file.
+
+
+
+Q33. What is TypeScript Declare Keyword?
+
+
+declare is used for ambient declarations – tell TypeScript about variables, functions, or modules that exist externally.
+
+
+Example:
+declare var jQuery: any;
+jQuery("#id").hide();
+
+
+Q34. What is the Default Parameters Function in TypeScript?
+
+
+Allows default values if a parameter is not provided.
+
+
+Example:
+function greet(name: string = "Guest") {
+  console.log(`Hello, ${name}`);
+}
+greet(); // Hello, Guest
+greet("Sangharsha"); // Hello, Sangharsha
+
+
+Q35. What is tsconfig.json file?
+
+
+Configuration file for TypeScript compiler.
+
+
+Specifies compiler options, files, include/exclude rules.
+
+
+Example:
+{
+  "compilerOptions": {
+    "target": "ES6",
+    "module": "commonjs",
+    "strict": true,
+    "outDir": "./dist",
+    "sourceMap": true
+  },
+  "include": ["src/**/*"]
+}
+
+
+Q36. What are Generics in TypeScript?
+
+
+Allow creating reusable functions/classes with types as parameters.
+
+
+Example:
+function identity<T>(arg: T): T { return arg; }
+let output = identity<string>("Hello");
+
+
+Q37. What is the difference between interface and type statements?
+FeatureInterfaceType AliasExtendable✅ Can extend / merge❌ Cannot mergeUnion / Primitive❌✅ Can define unionsObject structure✅✅Use caseObjects & class contractsUnions, primitives, function types
+
+Q38. What is JSX in TypeScript?
+
+
+JSX allows embedding HTML-like syntax in TS/TSX files.
+
+
+.tsx is used for TypeScript + JSX.
+
+
+Example:
+const element: JSX.Element = <h1>Hello, TSX</h1>;
+
+
+Q39. What are all the JSX modes TypeScript supports?
+
+
+preserve – Keeps JSX as-is, TS transpiles only TS parts
+
+
+react / react-jsx / react-jsxdev – Transform JSX to React.createElement or React 17+ JSX
+
+
+react-native – For React Native projects
+
+
+
+Q40. What are Ambients in TypeScript and when to use them?
+
+
+Ambient declarations describe entities already present in runtime (like external JS libraries).
+
+
+Use declare keyword.
+
+
+Example:
+declare var jQuery: any;
+declare function greet(name: string): void;
+
+
+Q41. What is a TypeScript Map file?
+
+
+.map file maps compiled JS to the original TypeScript source.
+
+
+Enables debugging in browsers with TS code.
+
+
+
+Q42. What is Type assertions in TypeScript?
+
+
+Tells TS compiler “trust me, this variable is of this type”.
+
+
+Example:
+let someValue: unknown = "Hello";
+let strLength: number = (someValue as string).length;
+
+
+Q43. What are Rest parameters?
+
+
+Represent variable number of arguments in a function.
+
+
+Example:
+function sum(...numbers: number[]): number {
+  return numbers.reduce((acc, val) => acc + val, 0);
+}
+console.log(sum(1,2,3,4)); // 10
+
+
+Q44. What are the rules to declare Rest parameters? Give an example.
+
+
+Must be last parameter in function
+
+
+Can have only one rest parameter
+
+
+Example:
+function greet(greeting: string, ...names: string[]) {
+  console.log(`${greeting} ${names.join(", ")}`);
+}
+greet("Hello", "Sangharsha", "Raj"); // Hello Sangharsha, Raj
+
+
+Q45. What is “as” syntax in TypeScript?
+
+
+Type assertion syntax. Tells compiler what type a variable is.
+
+
+Example:
+let someValue: unknown = "Hello";
+let strLength: number = (someValue as string).length;
+
+
+Q46. Explain Enum in TypeScript
+
+
+Enums are named constants.
+
+
+Can be numeric or string enums.
+
+
+Example:
+enum Color { Red, Green, Blue }
+let c: Color = Color.Green;
+
+enum Role { Admin = "ADMIN", User = "USER" }
+let r: Role = Role.Admin;
+
+
+Q47. Explain Relative and Non-relative module imports
+
+
+Relative import: Uses ./ or ../
+
+
+import { add } from "./mathUtils";
+
+
+
+Non-relative import: Module name from node_modules
+
+
+import _ from "lodash";
+
+
+Q48. What is an anonymous function?
+
+
+A function without a name, often used inline.
+
+
+Example:
+const sum = function(a: number, b: number) { return a + b; };
+console.log(sum(5, 10));
+
+
+Q49. What is method overriding in TypeScript?
+
+Subclass redefines a method of the parent class with same name/signature.
+
+
+Example:
+class Parent {
+  greet() { console.log("Hello from Parent"); }
+}
+class Child extends Parent {
+  greet() { console.log("Hello from Child"); }
+}
+
+
+Q50. What is Lambda/Arrow function?
+
+
+Arrow function is short syntax for function expression.
+Retains lexical this.
+
+
+Example:
+const add = (a: number, b: number): number => a + b;
+console.log(add(5, 10)); // 15
+
+

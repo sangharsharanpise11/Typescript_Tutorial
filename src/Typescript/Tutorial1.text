@@ -1,0 +1,56 @@
+Why TypeScript ?
+. static typing or define data type
+. improved code maintainability
+. Advanced Feature
+. code quality
+
+TS Features :
+1. define data type
+2. interface
+3. Decorators
+4. Generics
+5. Namespaces
+6. Type Inference
+7. Advance features
+8. code Qualiity
+
+create app.ts file add below code
+var username: string = "Sangharsha Ranpise"
+
+And convert with command : npx tsc app.ts 
+
+ --watch : continue compiler
+npm - node package manager
+tsc - typescript compiler
+
+
+Data Types : 
+    Categories : 
+    1. Primitive Types - inbuild data Types in TS
+       number , string, boolean, null, undefined,bigint, symbol
+
+    2. Object Types - multiple primitive types 
+        Array, Object, Tuple
+    3. Special Types - any, unknown, void , never
+    4. AdvancedTypes - Union, intersection, type Alias,Enum, Literal types
+    5. Function Types - defines the type of function.
+
+Typescript Config File :
+    1. how to generate ? 
+       tsc --init -> tsconfig.json file generated
+       tsc - to run all ts file to js file
+       outdir - "./outputFiles" all JS files witll generate into this folder only
+      
+BigInt Data Type:
+    what is BigInt ?
+        NUmber.MAX_SAFE_INTEGER = 2 power 53 -1
+    When should use it ?   
+
+Symbol Data Type : always generate unique value
+    whenever we wanat to generate dynamic id then u can use this.
+    
+How To use TS for input fields ?
+
+Array Data Type : 
+    - collection of same data type.
+    - predefined data type.
